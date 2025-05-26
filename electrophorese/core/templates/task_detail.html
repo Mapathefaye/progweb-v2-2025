@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Résultat de digestion</title>
+</head>
+<body>
+    <h1>Résultat de la tâche #{{ task.id }}</h1>
+    <p><strong>Séquence :</strong> {{ task.sequence.name }} ({{ task.sequence.length }} bp)</p>
+    <p><strong>Enzyme :</strong>
+    {% if task.enzyme %}
+        {{ task.enzyme.name }}
+    {% else %}
+        Aucune
+    {% endif %}
+</p>
+
+    <p><strong>Fragments :</strong> {{ task.digestion_result }}</p>
+    <p><strong>Date :</strong> {{ task.created_at }}</p>
+
+    {% if task.result_image %}
+        <h2>Gel simulé</h2>
+        <img src="{{ task.result_image.url }}" alt="Résultat du gel"><br><br>
+        <a href="{{ task.result_image.url }}" download>
+        <button>Télécharger le gel</button>
+        </a>
+    {% else %}
+        <p>Aucune image générée.</p>
+    {% endif %}
+
+
+    <p><a href="{% url 'upload_sequence' %}">← Nouvelle analyse</a></p>
+</body>
+</html>
