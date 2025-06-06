@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mes tâches</title>
+</head>
+<body>
+  <h1>Mes tâches</h1>
+  {% if tasks %}
+    <ul>
+      {% for task in tasks %}
+        <li>{{ task.sequence.name }} — {{ task.created_at }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Aucune tâche pour le moment.</p>
+  {% endif %}
+</body>
+</html>

@@ -79,7 +79,7 @@ from django.contrib.auth.decorators import login_required
 @login_required
 def my_tasks(request):
     tasks = Task.objects.filter(user=request.user).order_by('-created_at')
-    return render(request, 'my_tasks.html', {'tasks': tasks})
+    return render(request, './core/my_tasks.html', {'tasks': tasks})
 
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
