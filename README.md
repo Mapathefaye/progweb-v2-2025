@@ -1,4 +1,4 @@
-# 🧬 Electrophoresis Analysis Tool (Django)
+# 🧬 progweb-v2-2025 - Analyse d'Électrophorèse (Django)
 
 ![Django](https://img.shields.io/badge/Django-5.2.1-green) ![Biopython](https://img.shields.io/badge/BioPython-1.80-blue) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-purple) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-yellow)
 
