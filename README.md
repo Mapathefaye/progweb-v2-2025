@@ -52,13 +52,7 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 5. Créer un superutilisateur (optionnel)
-
-```bash
-python manage.py createsuperuser
-```
-
-### 6. Lancer le serveur
+### 5. Lancer le serveur
 
 ```bash
 python manage.py runserver
