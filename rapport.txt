@@ -1,0 +1,114 @@
+Projet Web → Documentation technique de Electrophorèse ADN
+===========================================================
+
+1. Présentation générale
+------------------------
+
+L’application Electrophorèse ADN est une plateforme web de visualisation de la digestion enzymatique de séquences ADN. Elle simule la coupure d’un plasmide (au format GenBank) par une enzyme de restriction et génère une image PNG représentant le gel d’électrophorèse correspondant.
+
+Elle repose sur une architecture Django classique côté backend, combinée à Bootstrap pour l’interface utilisateur.
+
+Le projet permet :
+➢ aux utilisateurs anonymes d’utiliser l’outil directement,
+➢ aux utilisateurs enregistrés de sauvegarder leurs analyses,
+➢ à l’administrateur de supprimer des tâches obsolètes via l’interface Django Admin.
+
+2. Architecture du backend (Django)
+-----------------------------------
+
+2.1. Organisation du backend
+
+Le backend repose sur Django 5.2.1, avec une organisation classique basée sur une unique application principale nommée `core`.
+
+Structure :
+➢ electrophorese/ (projet Django principal)
+➢ core/ (application unique)
+    - Gère la logique d’analyse, de stockage et de visualisation
+    - Gère les utilisateurs et permissions via le système Django standard
+    - Gère les fichiers et images via `MEDIA_ROOT`
+
+2.2 Contenu de l'application Django `core`
+
+L’application `core` contient les composants suivants :
+
+➢ models.py :
+- `Sequence` : stocke le nom, la longueur, et le fichier `.gb`
+- `Enzyme` : contient le nom et le motif de coupure
+- `Task` : relie un utilisateur à une analyse, stocke les fragments et l’image simulée
+
+➢ views.py :
+- `upload_sequence` : permet l’upload d’une séquence, le choix de l’enzyme et la visualisation du résultat
+- `task_detail` : affiche les détails d’une tâche
+- `my_tasks` : historique personnel pour l’utilisateur connecté
+- `signup` / `login` : gestion des comptes
+
+➢ utils.py :
+- `simulate_digestion(seq, motif)` : retourne les longueurs des fragments obtenus après coupure enzymatique
+
+➢ gel.py :
+- `generate_gel_image(fragments, filename)` : génère une image PNG simulant l’électrophorèse
+
+➢ templates/ :
+- HTML Bootstrap stylisé (upload, login, signup, résultats...)
+
+➢ admin.py :
+- Enregistrement des modèles et configuration de suppression de tâches
+
+➢ urls.py :
+- Routing vers toutes les vues essentielles : `upload/`, `task/<id>/`, `my-tasks/`, `signup/`, `login/`, `logout/`
+
+2.3 Base de données et ORM Django
+
+Le projet utilise PostgreSQL (ou SQLite en local).
+
+Relations principales :
+- Task → User (FK)
+- Task → Sequence (FK)
+- Task → Enzyme (FK optionnelle)
+
+Le champ `digestion_result` est stocké sous forme de liste via `JSONField`.
+
+3. Fonctionnalités de sécurité et rôles
+---------------------------------------
+
+✓ Les utilisateurs anonymes peuvent générer un résultat mais ne conservent pas d’historique  
+✓ Les utilisateurs authentifiés ont accès à leurs tâches uniquement  
+✓ Les administrateurs peuvent voir et supprimer toutes les tâches via `/admin/`
+
+✓ Accès contrôlé aux vues critiques (`@login_required`)  
+✓ Pas de mots de passe codés en dur  
+✓ Protection CSRF incluse automatiquement par Django  
+✓ Aucun endpoint API exposé publiquement
+
+4. Déploiement et environnement
+-------------------------------
+
+Le projet est conçu pour un usage local ou serveur léger.
+
+➢ L’environnement est reproductible via :
+- un fichier `requirements.txt` contenant toutes les dépendances
+- un README documentant l’installation pas-à-pas
+
+➢ Aucun système de conteneurisation (Docker) n’est utilisé ici, mais l’environnement virtuel permet une isolation correcte.
+
+5. Étapes d’utilisation (résumé)
+-------------------------------
+
+1. L’utilisateur se rend sur `/upload/`
+2. Il téléverse un fichier GenBank (.gb)
+3. Il choisit une enzyme dans la liste (issues de Bio.Restriction)
+4. Le serveur parse la séquence et génère une digestion
+5. Une image PNG représentant un gel est générée
+6. L’utilisateur est redirigé vers une page de résultat
+7. Un utilisateur connecté retrouve ses tâches dans `/my-tasks/`
+
+6. Auteurs et contexte pédagogique
+----------------------------------
+
+Ce projet a été réalisé dans le cadre du **Master AMI2B**, année universitaire 2024–2025.
+
+- Étudiant : Mapathé Faye
+- Encadrant : bryan-brancotte
+- Date de rendu : 6 juin 2025
+- Projet individuel encadré
+
