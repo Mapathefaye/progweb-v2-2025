@@ -1,4 +1,4 @@
-Django==5.2.1
+Django==5.2.7
 biopython==1.83
 psycopg2-binary==2.9.9
 Pillow==10.3.0
